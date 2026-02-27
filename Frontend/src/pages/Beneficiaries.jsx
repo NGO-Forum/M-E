@@ -99,7 +99,7 @@ export default function Beneficiaries() {
                 <Users className="text-green-700" size={20} />
               </div>
               <div>
-                <h2 className="text-2xl font-bold text-gray-900">
+                <h2 className="text-2xl font-bold text-green-700">
                   Beneficiaries
                 </h2>
                 <p className="text-sm text-gray-500">

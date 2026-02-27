@@ -10,7 +10,14 @@ use App\Http\Controllers\ProgressReportController;
 use App\Http\Controllers\ImpactReportController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\ReportsController;
+use App\Http\Controllers\ReportExportController;
+use App\Http\Controllers\Api\DashboardController;
 
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/reports/custom/export/pdf',  [ReportExportController::class, 'exportPdf']);
+    Route::post('/reports/custom/export/excel', [ReportExportController::class, 'exportExcel']);
+    Route::post('/reports/custom/export/word', [ReportExportController::class, 'exportWord']);
+});
 
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/forgot-password', [AuthController::class, 'forgotPassword']);
@@ -22,6 +29,10 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/programs', [ProgramController::class, 'index']);
     Route::get('/donors', [ProgramController::class, 'donors']);
+
+    Route::get('/dashboard/me', [DashboardController::class, 'me']);
+    Route::get('/dashboard/strategic', [DashboardController::class, 'strategic']);
+    Route::get('/dashboard/years', [DashboardController::class, 'years']);
 
     Route::get('/projects/{projectCode}/indicators', [ProjectController::class, 'indicators']);
 

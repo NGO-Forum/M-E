@@ -45,7 +45,17 @@ class UserSeeder extends Seeder
                 'email_verified_at' => now(),
             ],
             [
-                'name' => 'Mrs. Tola Chay',
+                'name' => 'Mr. Sophal Mar',
+                'email' => 'sophal@ngoforum.org.kh',
+                'password' => Hash::make('sophal2026NEW@MESystem'),
+                'role' => 'manager',
+                'image' => null,
+                'program' => 'PALI',
+                'position' => 'PALI Manager Program' ,
+                'email_verified_at' => now(),
+            ],
+            [
+                'name' => 'Ms. Tola Chay',
                 'email' => 'tola@ngoforum.org.kh',
                 'password' => Hash::make('tola2026NEW@MESystem'),
                 'role' => 'employee',

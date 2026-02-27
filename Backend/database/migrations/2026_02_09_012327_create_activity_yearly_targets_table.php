@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('activity_id')->constrained()->cascadeOnDelete();
             $table->year('year');
-            $table->string('target');
+            $table->unsignedInteger('target')->default(0);
             $table->timestamps();
         });
     }

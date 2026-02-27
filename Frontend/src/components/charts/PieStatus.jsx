@@ -7,12 +7,12 @@ import {
   Legend,
 } from "recharts";
 
-export default function PieStatus({ completed, inProgress, delayed }) {
+export default function PieStatus({ completed, inProgress, planed }) {
 
   const data = [
     { name: "Completed", value: Number(completed) || 0, color: "#10b981" },
     { name: "In Progress", value: Number(inProgress) || 0, color: "#f59e0b" },
-    { name: "Delayed", value: Number(delayed) || 0, color: "#ef4444" },
+    { name: "Planed", value: Number(planed) || 0, color: "blue" },
   ];
 
 

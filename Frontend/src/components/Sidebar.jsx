@@ -13,15 +13,20 @@ import {
     User,
     Goal,
     ClipboardCheck,
+    ChevronDown,
+    ChevronRight,
 } from "lucide-react";
 import api from "../api/api";
 
 export default function Sidebar({ activeTab, setActiveTab }) {
     const [open, setOpen] = useState(true);
+    const [openReports, setOpenReports] = useState(false);
 
     // 🔐 Get logged-in user
     const user = JSON.parse(localStorage.getItem("user"));
     const role = user?.role;
+
+    const isReportsActive = String(activeTab || "").startsWith("reports");
 
     // 🚪 Logout
     const handleLogout = async () => {
@@ -45,7 +50,18 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         { key: "impactOutcome", label: "Impact & Outcome", icon: Goal, roles: ["admin", "manager", "employee"] },
         { key: "indicators", label: "Indicators", icon: BarChart3, roles: ["admin", "manager", "employee"] },
         { key: "beneficiaries", label: "Beneficiaries", icon: Users, roles: ["admin", "manager", "employee"] },
-        { key: "reports", label: "Reports Extraction", icon: FileText, roles: ["admin", "manager", "employee"] },
+
+        // ✅ Reports group
+        {
+            key: "reports",
+            label: "Reports Extraction",
+            icon: FileText,
+            roles: ["admin", "manager", "employee"],
+            children: [
+                { key: "reportsCustom", label: "Customized Report", icon: ClipboardList },
+                { key: "reportsAnnual", label: "NGOF Annual Report", icon: FileText },
+            ],
+        },
 
         // 🔐 Admin only
         { key: "users", label: "Users", icon: UserCog, roles: ["admin", "manager"] },
@@ -55,7 +71,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
 
     return (
         <aside
-            className={`${open ? "w-64" : "w-20"} bg-green-900 text-white flex flex-col transition-all duration-300`}
+            className={`${open ? "w-64" : "w-18"} bg-green-900 text-white flex flex-col transition-all duration-300`}
         >
             {/* Header */}
             <div className="p-4 flex items-center justify-between border-b border-green-700">
@@ -71,21 +87,71 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             </div>
 
             {/* Menu */}
-            <nav className="flex-1 p-2 space-y-1">
+            <nav className="flex-1 p-2 space-y-1 overflow-auto h-[90vh] small-scrollbar">
                 {menus
                     .filter(item => item.roles.includes(role))
                     .map((item) => {
                         const Icon = item.icon;
 
+                        if (item.key === "reports") {
+                            return (
+                                <div key={item.key}>
+                                    <button
+                                        onClick={() => setOpenReports((v) => !v)}
+                                        className={`w-full flex items-center justify-between ${open ? "px-4" : "px-2"} py-3 rounded-lg transition ${(isReportsActive || openReports) ? "bg-green-600" : "hover:bg-green-600"
+                                            }`}
+                                    >
+                                        <div className="flex items-center gap-3">
+                                            <Icon size={20} />
+                                            {open && <span>{item.label}</span>}
+                                        </div>
+
+                                        {/* ✅ show icon always */}
+                                        <div className="flex-shrink-0">
+                                            {openReports
+                                                ? <ChevronDown size={18} className="text-white" />
+                                                : <ChevronRight size={18} className="text-white" />
+                                            }
+                                        </div>
+                                    </button>
+
+                                    {/* children */}
+                                    {openReports && (
+                                        <div className={`${open ? "ml-10" : "ml-0"} mt-1 space-y-1`}>
+                                            {item.children.map((child) => {
+                                                const ChildIcon = child.icon;
+
+                                                return (
+                                                    <button
+                                                        key={child.key}
+                                                        onClick={() => {
+                                                            setActiveTab(child.key);
+                                                            setOpenReports(true);
+                                                        }}
+                                                        className={`w-full flex items-center gap-2 text-left px-3 py-2 rounded-lg text-sm transition ${activeTab === child.key ? "bg-green-700" : "hover:bg-green-700"
+                                                            }`}
+                                                    >
+                                                        {ChildIcon && <ChildIcon size={16} className="text-white" />}
+                                                        <span>{open ? child.label : child.label.slice(0, 2)}</span>
+                                                    </button>
+                                                );
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+                            );
+                        }
+
+
                         return (
                             <button
                                 key={item.key}
-                                onClick={() => setActiveTab(item.key)}
-                                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition ${
-                                    activeTab === item.key
-                                        ? "bg-green-600"
-                                        : "hover:bg-green-600"
-                                }`}
+                                onClick={() => {
+                                    setActiveTab(item.key);
+                                    setOpenReports(false);
+                                }}
+                                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg transition ${activeTab === item.key ? "bg-green-600" : "hover:bg-green-600"
+                                    }`}
                             >
                                 <Icon size={20} />
                                 {open && <span>{item.label}</span>}

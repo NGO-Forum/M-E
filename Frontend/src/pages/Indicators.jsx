@@ -160,7 +160,7 @@ export default function Indicators() {
       {/* KPI CARDS */}
       <div className="grid grid-cols-1 bg-white p-6 rounded-xl shadow border sm:grid-cols-2 lg:grid-cols-7 gap-4">
         <SummaryCard
-          label="Total Indicators"
+          label="Total Report"
           value={indicators.length}
           color="bg-blue-50 text-blue-700"
         />

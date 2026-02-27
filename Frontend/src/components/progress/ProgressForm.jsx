@@ -184,7 +184,6 @@ export default function ProgressForm({
                                 >
                                     <option>In Progress</option>
                                     <option>Completed</option>
-                                    <option>Delayed</option>
                                 </select>
                             </div>
 

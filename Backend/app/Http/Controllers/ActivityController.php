@@ -98,41 +98,35 @@ class ActivityController extends Controller
 
     public function indicators($year)
     {
-        $activities = Activity::with([
-            'project:id,project_code',
-            'program:id,name',
-            'yearlyTargets',
-            'progressReports',
-        ])->get()->map(function ($activity) use ($year) {
+        $activities = Activity::query()
+            ->with([
+                'project:id,project_code',
+                'program:id,name',
+                'yearlyTargets' => fn($q) => $q->where('year', $year),
+                'progressReports' => fn($q) => $q->whereYear('report_date', $year),
+            ])
+            ->where(function ($q) use ($year) {
+                $q->whereHas('yearlyTargets', fn($t) => $t->where('year', $year))
+                    ->orWhereHas('progressReports', fn($r) => $r->whereYear('report_date', $year));
+            })
+            ->get()
+            ->map(function ($activity) use ($year) {
+                // yearlyTargets already filtered by year
+                $targets = $activity->yearlyTargets->values();
 
-            // Ensure yearlyTargets array always has at least one object
-            $filteredTargets = $activity->yearlyTargets
-                ->where('year', $year)
-                ->values();
+                if ($targets->isEmpty()) {
+                    $targets = collect([(object)['year' => $year, 'target' => 0]]);
+                }
 
-            if ($filteredTargets->isEmpty()) {
-                $filteredTargets = collect([
-                    (object)[
-                        'year' => $year,
-                        'target' => 0,
-                    ]
-                ]);
-            }
-
-            // Filter progressReports by year
-            $filteredReports = $activity->progressReports
-                ->filter(fn($p) => date('Y', strtotime($p->report_date)) == $year)
-                ->values();
-
-            return [
-                'id' => $activity->id,
-                'activity_code' => $activity->activity_code,
-                'program' => $activity->program,
-                'project' => $activity->project,
-                'yearly_targets' => $filteredTargets,
-                'progress_reports' => $filteredReports,
-            ];
-        });
+                return [
+                    'id' => $activity->id,
+                    'activity_code' => $activity->activity_code,
+                    'program' => $activity->program,
+                    'project' => $activity->project,
+                    'yearly_targets' => $targets,
+                    'progress_reports' => $activity->progressReports->values(), // already filtered
+                ];
+            });
 
         return response()->json($activities);
     }
@@ -146,4 +140,6 @@ class ActivityController extends Controller
 
         return response()->json($years);
     }
+
+    
 }

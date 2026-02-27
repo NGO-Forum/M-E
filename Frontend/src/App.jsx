@@ -5,7 +5,8 @@ import Planning from "./pages/Planning";
 import Progress from "./pages/Progress";
 import Indicators from "./pages/Indicators";
 import Beneficiaries from "./pages/Beneficiaries";
-import Reports from "./pages/Reporting";
+import ReportAnnual from "./pages/ReportAnnual";
+import ReportCustom from "./pages/ReportCustom";
 import Users from "./pages/Users";
 import Settings from "./pages/Settings";
 import ProjectInformation from "./pages/ProjectInformation";
@@ -53,7 +54,8 @@ export default function App() {
     progress: <Progress />,
     indicators: <Indicators />,
     beneficiaries: <Beneficiaries />,
-    reports: <Reports />,
+    reportsCustom: <ReportCustom />,
+    reportsAnnual: <ReportAnnual />,
     users: <Users />,
     settings: <Settings />,
   };
