@@ -7,10 +7,12 @@ import Indicators from "./pages/Indicators";
 import Beneficiaries from "./pages/Beneficiaries";
 import ReportAnnual from "./pages/ReportAnnual";
 import ReportCustom from "./pages/ReportCustom";
+import ResultFramwork from "./pages/ResultFramwork";
 import Users from "./pages/Users";
 import Settings from "./pages/Settings";
 import ProjectInformation from "./pages/ProjectInformation";
 import ImpactOutcome from "./pages/Impact";
+import FinancialStatement from "./pages/financialStatement";
 
 import Login from "./auth/Login";
 import ForgotPassword from "./auth/ForgotPassword";
@@ -51,11 +53,13 @@ export default function App() {
     projectinformation: <ProjectInformation />,
     planning: <Planning />,
     impactOutcome: <ImpactOutcome />,
+    financialStatement: <FinancialStatement />,
     progress: <Progress />,
     indicators: <Indicators />,
     beneficiaries: <Beneficiaries />,
     reportsCustom: <ReportCustom />,
     reportsAnnual: <ReportAnnual />,
+    resultFramwork: <ResultFramwork />,
     users: <Users />,
     settings: <Settings />,
   };

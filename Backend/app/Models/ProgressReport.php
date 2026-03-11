@@ -16,10 +16,16 @@ class ProgressReport extends Model
         'program',
         'organizer',
         'notes',
+        'when',
+        'where',
         'challenges',
         'lessons',
         'solution',
         'media_url',
+    ];
+
+    protected $casts = [
+        'report_date' => 'date',
     ];
 
     /* ================= RELATIONSHIPS ================= */

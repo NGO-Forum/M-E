@@ -24,7 +24,7 @@ export default function ProgressTable({
         {/* HEADER */}
         <thead className="bg-gradient-to-r from-green-600 to-green-500">
           <tr className="text-white">
-            <th className="px-6 py-4 text-left">Activity / Event</th>
+            <th className="px-6 py-4 text-left">Donor Name / Event</th>
             <th className="px-6 py-4 text-left">Donor / Organizer</th>
             <th className="px-6 py-4 text-left">Program</th>
             <th className="px-6 py-4 text-left">Report Date</th>
@@ -55,7 +55,7 @@ export default function ProgressTable({
             >
               {/* ACTIVITY */}
               <td className="px-6 py-2 font-medium text-gray-800 max-w-xs truncate">
-                {r.activity?.activity_code || r.event_name || "-"}
+                {r.activity?.donor_name || r.event_name || "-"}
               </td>
 
               {/* DONOR */}

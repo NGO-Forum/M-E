@@ -29,6 +29,8 @@ export default function Progress() {
     program: "",
     organizer: "",
     notes: "",
+    when: "",
+    where: "",
     challeng: "",
     learn: "",
     solution: "",
@@ -273,6 +275,8 @@ export default function Progress() {
       fd.append("program", form.program);
       fd.append("organizer", form.organizer);
       fd.append("notes", form.notes);
+      fd.append("when", form.when);
+      fd.append("where", form.where);
       fd.append("challenges", form.challeng);
       fd.append("lessons", form.learn);
       fd.append("solution", form.solution);
@@ -282,8 +286,8 @@ export default function Progress() {
       fd.append("achievements", JSON.stringify(form.achievements));
       fd.append("attendance", JSON.stringify(form.attendance));
 
-      form.images.forEach(f => fd.append("files[]", f));
-      form.evidence.forEach(f => fd.append("files[]", f));
+      (form.images || []).forEach((f) => fd.append("files[]", f));
+      (form.evidence || []).forEach((f) => fd.append("files[]", f));
 
       if (editingId) {
         // ✅ UPDATE
@@ -339,13 +343,15 @@ export default function Progress() {
       program: report.program ?? "",
       organizer: report.organizer ?? "",
       notes: report.notes ?? "",
+      when: report.when ?? "",
+      where: report.where ?? "",
       challeng: report.challenges ?? "",
       learn: report.lessons ?? "",
       solution: report.solution ?? "",
       mediaUrl: report.media_url ?? "",
+      existingFiles: report.files || [],
       images: [],
       evidence: [],
-      existingFiles: report.files || [],
 
       donors: report.donors?.map(d => ({
         code: d.donor_code,

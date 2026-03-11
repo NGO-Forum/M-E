@@ -10,13 +10,26 @@ use App\Http\Controllers\ProgressReportController;
 use App\Http\Controllers\ImpactReportController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\ReportsController;
-use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\Api\DashboardController;
+use App\Http\Controllers\Api\FinancialStatementController;
+use App\Http\Controllers\ReportTemplateController;
+use App\Http\Controllers\ReportCustomController;
+use App\Http\Controllers\ReportFrameworkController;
+
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/reports/custom/export/pdf',  [ReportExportController::class, 'exportPdf']);
-    Route::post('/reports/custom/export/excel', [ReportExportController::class, 'exportExcel']);
-    Route::post('/reports/custom/export/word', [ReportExportController::class, 'exportWord']);
+    Route::get('/report-templates', [ReportTemplateController::class, 'index']);
+
+    Route::post('/reports/custom/generate', [ReportCustomController::class, 'generate']);
+    Route::get('/reports/{report}', [ReportCustomController::class, 'show']);
+    Route::put('/reports/{report}', [ReportCustomController::class, 'update']);
+
+    Route::get('/reports/{report}/export/pdf', [ReportCustomController::class, 'exportPdf']);
+    Route::get('/reports/{report}/export/word', [ReportCustomController::class, 'exportWord']);
+
+    // Add these inside your protected/auth middleware group:
+    Route::post('/reports/framework/generate', [ReportFrameworkController::class, 'generate']);
+    Route::post('/reports/framework/export/excel', [ReportFrameworkController::class, 'exportExcel']);
 });
 
 Route::post('/login', [AuthController::class, 'login']);
@@ -38,6 +51,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/indicators/{year}', [ActivityController::class, 'indicators']);
     Route::get('/indicators-years', [ActivityController::class, 'getYears']);
+    Route::get('/projects/years', [ProjectController::class, 'years']);
 
     Route::get('/reports/beneficiaries', [ReportsController::class, 'beneficiaries']);
 
@@ -56,4 +70,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('impact-reports', ImpactReportController::class);
 
     Route::apiResource('settings', SettingsController::class);
+
+    Route::apiResource('financial-statements', FinancialStatementController::class);
+    Route::get('/financial-statements/{id}/preview', [FinancialStatementController::class, 'preview']);
 });

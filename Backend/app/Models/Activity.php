@@ -12,7 +12,7 @@ class Activity extends Model
         'user_id',
         'program_id',
         'project_id',
-        'activity_code',
+        'donor_name',
         'budget_code',
         'project_goal',
         'start_date',

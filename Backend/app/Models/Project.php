@@ -40,4 +40,9 @@ class Project extends Model
     {
         return $this->hasMany(ProjectFile::class);
     }
+
+    public function impactReports()
+    {
+        return $this->hasMany(ImpactReport::class);
+    }
 }

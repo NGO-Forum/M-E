@@ -35,6 +35,8 @@ return new class extends Migration
 
             // Narrative
             $table->text('notes')->nullable();
+            $table->string('when')->nullable();
+            $table->string('where')->nullable();
             $table->text('challenges')->nullable();
             $table->text('lessons')->nullable();
             $table->text('solution')->nullable();

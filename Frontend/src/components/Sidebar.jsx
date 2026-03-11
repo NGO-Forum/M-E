@@ -15,6 +15,7 @@ import {
     ClipboardCheck,
     ChevronDown,
     ChevronRight,
+    Landmark
 } from "lucide-react";
 import api from "../api/api";
 
@@ -47,7 +48,8 @@ export default function Sidebar({ activeTab, setActiveTab }) {
         { key: "projectinformation", label: "Project Information", icon: ClipboardCheck, roles: ["admin", "manager"] },
         { key: "planning", label: "Activity Planning", icon: ClipboardList, roles: ["admin", "manager", "employee"] },
         { key: "progress", label: "Activity Reporting", icon: TrendingUp, roles: ["admin", "manager", "employee"] },
-        { key: "impactOutcome", label: "Impact & Outcome", icon: Goal, roles: ["admin", "manager", "employee"] },
+        { key: "impactOutcome", label: "Impact & Outcome", icon: Goal, roles: ["admin", "manager"] },
+        { key: "financialStatement", label: "Financial Statement", icon: Landmark, roles: ["admin", "manager"] },
         { key: "indicators", label: "Indicators", icon: BarChart3, roles: ["admin", "manager", "employee"] },
         { key: "beneficiaries", label: "Beneficiaries", icon: Users, roles: ["admin", "manager", "employee"] },
 
@@ -60,6 +62,7 @@ export default function Sidebar({ activeTab, setActiveTab }) {
             children: [
                 { key: "reportsCustom", label: "Customized Report", icon: ClipboardList },
                 { key: "reportsAnnual", label: "NGOF Annual Report", icon: FileText },
+                { key: "resultFramwork", label: "Result Framwork", icon: ClipboardCheck },
             ],
         },
 

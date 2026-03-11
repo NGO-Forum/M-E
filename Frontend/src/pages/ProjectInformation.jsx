@@ -93,15 +93,19 @@ export default function ProjectInformation() {
         fd.append("impactIndicators", JSON.stringify(form.impactIndicators));
         fd.append("objectives", JSON.stringify(form.objectives));
 
-        form.projectFile.forEach(f => {
-            fd.append("projectFile[]", f);
+        (form.projectFile || []).forEach((f) => {
+            fd.append("projectFile", f); // ✅ IMPORTANT
         });
 
         try {
             if (editingIndex !== null) {
-                await api.post(`/projects/${editingIndex}?_method=PUT`, fd);
+                await api.post(`/projects/${editingIndex}?_method=PUT`, fd, {
+                    headers: { "Content-Type": "multipart/form-data" },
+                });
             } else {
-                await api.post("/projects", fd);
+                await api.post("/projects", fd, {
+                    headers: { "Content-Type": "multipart/form-data" },
+                });
             }
 
             loadProjects();
@@ -299,9 +303,9 @@ export default function ProjectInformation() {
     ===================== */
 
     const handleFileChange = (e) => {
-        setForm(prev => ({
+        setForm((prev) => ({
             ...prev,
-            projectFile: Array.from(e.target.files)
+            projectFile: Array.from(e.target.files || []),
         }));
     };
 

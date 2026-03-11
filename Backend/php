@@ -1,0 +1,8 @@
+      PID    PPID    PGID     WINPID   TTY         UID    STIME COMMAND
+      282     138     282      12608  cons0       4096 07:43:46 /usr/bin/bash
+      290     282     282      13688  cons0       4096 07:43:48 /c/Program Files/nodejs/node
+      138       1     138      14116  cons0       4096 07:42:24 /usr/bin/bash
+      228       1     228       7280  cons1       4096 07:43:08 /usr/bin/bash
+      587     460     587      22852  cons2       4096 13:39:27 /usr/bin/PS
+      460       1     460      20260  cons2       4096 11:42:52 /usr/bin/bash
+O     277     228     277       8136  cons1       4096 07:43:30 /usr/bin/winpty

@@ -17,7 +17,8 @@ export default function ProjectForm({
     removeObjective,
     removeObjectiveIndicator,
 
-    handleFileChange
+    handleFileChange,
+    removeExistingFile,
 }) {
 
     const handleChange = e => {
@@ -364,26 +365,68 @@ export default function ProjectForm({
                             />
 
 
+
+                            {/* ✅ Existing uploaded files (DB) */}
                             {form.files?.length > 0 && (
-                                <div className="mb-3 space-y-1">
-                                    <p className="text-sm font-medium text-gray-700">
-                                        Existing Files:
-                                    </p>
+                                <div className="mt-4 w-full space-y-2">
+                                    <p className="text-sm font-medium text-gray-700">Uploaded Files:</p>
 
                                     {form.files.map((f, i) => (
-                                        <a
-                                            key={i}
-                                            href={`http://127.0.0.1:8000/storage/${f.file_path}`}
-                                            target="_blank"
-                                            className="text-blue-600 underline block text-sm"
-                                        >
-                                            📄 {f.file_path.split("/").pop()}
-                                        </a>
+                                        <div key={f.id ?? i} className="flex items-center justify-between">
+                                            <a
+                                                href={`${import.meta.env.VITE_API_BASE_URL}/storage/${f.file_path}`}
+                                                target="_blank"
+                                                rel="noreferrer"
+                                                className="text-blue-600 underline text-sm"
+                                                onClick={(e) => e.stopPropagation()}
+                                            >
+                                                📄 {f.file_path.split("/").pop()}
+                                            </a>
+
+                                            {/* ✅ remove existing file */}
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    // call parent handler
+                                                    removeExistingFile?.(f.id);
+                                                }}
+                                                className="text-xs px-3 py-1 rounded-md border border-red-500 text-red-600 hover:bg-red-50"
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
                                     ))}
                                 </div>
                             )}
 
+                            {/* ✅ Selected files (not uploaded yet) */}
+                            {form.projectFile?.length > 0 && (
+                                <div className="mt-4 w-full space-y-2">
+                                    <p className="text-sm font-medium text-gray-700">Selected Files:</p>
 
+                                    {form.projectFile.map((file, i) => (
+                                        <div key={i} className="flex items-center justify-between">
+                                            <span className="text-sm text-gray-700">📄 {file.name}</span>
+
+                                            {/* ✅ remove selected file */}
+                                            <button
+                                                type="button"
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    setForm((prev) => ({
+                                                        ...prev,
+                                                        projectFile: prev.projectFile.filter((_, idx) => idx !== i),
+                                                    }));
+                                                }}
+                                                className="text-xs px-3 py-1 rounded-md border border-gray-400 text-gray-700 hover:bg-gray-100"
+                                            >
+                                                Remove
+                                            </button>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
                         </label>
 
                     </div>

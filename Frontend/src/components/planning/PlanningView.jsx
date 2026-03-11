@@ -40,7 +40,7 @@ export default function PlanningView({ activity, onClose }) {
                         <Grid>
                             <Field label="Program" value={activity.program?.name} />
                             <Field label="Project Code" value={activity.project?.project_code} />
-                            <Field label="Activity Code" value={activity.activity_code} />
+                            <Field label="Activity Code" value={activity.donor_name} />
                             <Field label="Budget Code" value={activity.budget_code} />
                         </Grid>
 

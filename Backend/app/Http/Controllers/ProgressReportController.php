@@ -36,6 +36,7 @@ class ProgressReportController extends Controller
         $request->validate([
             'report_type' => 'required|in:project,event',
             'report_date' => 'nullable|date',
+            'files.*'     => 'nullable|file|max:51200',
         ]);
 
         return DB::transaction(function () use ($request) {
@@ -50,6 +51,8 @@ class ProgressReportController extends Controller
                 'program'     => $request->program,
                 'organizer'   => $request->organizer,
                 'notes'       => $request->notes,
+                'when'       => $request->when,
+                'where'       => $request->where,
                 'challenges'  => $request->challenges,
                 'lessons'     => $request->lessons,
                 'solution'    => $request->solution,
@@ -115,9 +118,7 @@ class ProgressReportController extends Controller
 
                 $report->files()->create([
                     'file_path' => $path,
-                    'type' => str_contains($file->getMimeType(), 'image')
-                        ? 'image'
-                        : 'document',
+                    'type' => str_contains($file->getMimeType(), 'image') ? 'image' : 'document',
                 ]);
             }
 
@@ -161,6 +162,12 @@ class ProgressReportController extends Controller
     {
         $this->authorize('update', $progressReport);
 
+        $request->validate([
+            'report_type' => 'required|in:project,event',
+            'report_date' => 'nullable|date',
+            'files.*'     => 'nullable|file|max:51200',
+        ]);
+
         return DB::transaction(function () use ($request, $progressReport) {
 
             $progressReport->update([
@@ -172,6 +179,8 @@ class ProgressReportController extends Controller
                 'program'     => $request->program,
                 'organizer'   => $request->organizer,
                 'notes'       => $request->notes,
+                'when'       => $request->when,
+                'where'       => $request->where,
                 'challenges'  => $request->challenges,
                 'lessons'     => $request->lessons,
                 'solution'    => $request->solution,
@@ -223,6 +232,16 @@ class ProgressReportController extends Controller
                     'communities'          => $attendance['vulnerability']['institutional']['communities'] ?? 0,
                     'governments'          => $attendance['vulnerability']['institutional']['governments'] ?? 0,
                     'institutional_other'  => $attendance['vulnerability']['institutional']['other'] ?? 0,
+                ]);
+            }
+
+            // ✅ Add new files on update (keep old)
+            foreach ($request->file('files', []) as $file) {
+                $path = $file->store('progress', 'public');
+
+                $progressReport->files()->create([
+                    'file_path' => $path,
+                    'type' => str_contains($file->getMimeType(), 'image') ? 'image' : 'document',
                 ]);
             }
 

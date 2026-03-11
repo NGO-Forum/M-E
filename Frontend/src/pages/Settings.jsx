@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Settings as Bell, Shield } from "lucide-react";
 import api from "../api/api";
+import Swal from "sweetalert2";
 
 export default function Settings() {
 
@@ -84,11 +85,23 @@ export default function Settings() {
         session_timeout: Number(settings.session_timeout),
       });
 
-      alert("Settings saved successfully ✅");
+      Swal.fire({
+        icon: "success",
+        title: "Saved!",
+        text: "Settings saved successfully.",
+        confirmButtonColor: "#16a34a",
+        timer: 2000,
+        showConfirmButton: false,
+      });
 
     } catch (err) {
       console.error("Save error:", err);
-      setError("Failed to save settings.");
+      Swal.fire({
+        icon: "error",
+        title: "Save Failed",
+        text: "Failed to save settings.",
+        confirmButtonColor: "#dc2626",
+      });
     } finally {
       setSaving(false);
     }

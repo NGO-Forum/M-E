@@ -13,7 +13,6 @@ export default function ProgressForm({
     handleCommunityGroupChange,
     handleInstitutionalGroupChange,
 
-    handleImageChange,
     handleFileChange,
     handleMediaUrlChange,
 
@@ -26,6 +25,8 @@ export default function ProgressForm({
 }) {
     const fileInputRef = useRef(null);
     const BASE_URL = import.meta.env.VITE_API_BASE_URL;
+    const user = JSON.parse(localStorage.getItem("user"));
+    const isAdmin = user?.role === "admin";
 
 
     return (
@@ -112,12 +113,15 @@ export default function ProgressForm({
                                     name="activity_id"
                                     value={form.activity_id}
                                     onChange={handleActivityChange}
-                                    className="w-full rounded-lg border px-3 py-2.5"
+                                    className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                 >
                                     <option value="">All Activity</option>
                                     {activities.map(a => (
                                         <option key={a.id} value={a.id}>
-                                            {a.activity_code}
+                                            {a.donor_name}
                                         </option>
                                     ))}
                                 </select>
@@ -132,9 +136,15 @@ export default function ProgressForm({
                                     name="program"
                                     value={form.program}
                                     onChange={onChange}
-                                    className="w-full rounded-lg border px-3 py-2.5"
+                                    disabled={!isAdmin}
+                                    className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                 >
-                                    <option>All Program</option>
+                                    {isAdmin && (
+                                        <option value="">Select Program</option>
+                                    )}
                                     <option>RITI</option>
                                     <option>MACOR</option>
                                     <option>SACHAS</option>
@@ -166,7 +176,10 @@ export default function ProgressForm({
                                                 }
                                             })
                                         }
-                                        className="w-full rounded-lg border px-9 py-2"
+                                        className="w-full rounded-lg border px-9 py-2 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                     />
                                 </div>
                             </div>
@@ -180,7 +193,10 @@ export default function ProgressForm({
                                     name="status"
                                     value={form.status}
                                     onChange={onChange}
-                                    className="w-full rounded-lg border px-3 py-2.5"
+                                    className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                 >
                                     <option>In Progress</option>
                                     <option>Completed</option>
@@ -223,7 +239,10 @@ export default function ProgressForm({
                                                 updateDonorRemark(i, e.target.value)
                                             }
                                             placeholder="Additional notes"
-                                            className="w-full border rounded-lg px-3 py-2"
+                                            className="w-full border rounded-lg px-3 py-2 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                         />
                                     </div>
 
@@ -256,7 +275,10 @@ export default function ProgressForm({
                                             onChange={(e) =>
                                                 updateAchievement(i, "year", e.target.value)
                                             }
-                                            className="w-full border rounded-lg px-3 py-2"
+                                            className="w-full border rounded-lg px-3 py-2 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                         />
                                     </div>
 
@@ -272,7 +294,10 @@ export default function ProgressForm({
                                             onChange={(e) =>
                                                 updateAchievement(i, "description", e.target.value)
                                             }
-                                            className="w-full border rounded-lg px-3 py-2"
+                                            className="w-full border rounded-lg px-3 py-2 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                                         />
                                     </div>
 
@@ -317,7 +342,10 @@ export default function ProgressForm({
                                 value={form.eventName}
                                 onChange={onChange}
                                 placeholder="Enter event name"
-                                className="w-full rounded-lg border px-3 py-2.5"
+                                className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                             />
                         </div>
 
@@ -331,7 +359,10 @@ export default function ProgressForm({
                                 name="program"
                                 value={form.program}
                                 onChange={onChange}
-                                className="w-full rounded-lg border px-3 py-2.5"
+                                className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                             >
                                 <option value="">Select Program</option>
                                 <option>RITI</option>
@@ -351,7 +382,10 @@ export default function ProgressForm({
                                 value={form.organizer}
                                 onChange={onChange}
                                 placeholder="Institutional"
-                                className="w-full rounded-lg border px-3 py-2.5"
+                                className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500
+        "
                             />
                         </div>
 
@@ -523,24 +557,47 @@ export default function ProgressForm({
 
             {/* NOTES */}
             <div>
-                <label className="block text-sm font-medium mb-1">
+                <label className="block text-sm font-medium mb-2">
                     Activity Progress Description (When, Where, Who, Why, How)
                 </label>
+
+                <input
+                    name="when"
+                    value={form.when}
+                    onChange={onChange}
+                    placeholder="Enter date of activity..."
+                    className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500 mb-2
+        "
+                />
+
+                <input
+                    name="where"
+                    value={form.where}
+                    onChange={onChange}
+                    placeholder="Enter location of activity..."
+                    className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500 mb-2
+        "
+                />
 
                 <textarea
                     rows={4}
                     name="notes"
                     value={form.notes}
                     onChange={onChange}
+                    placeholder="Enter Activity Progress Description ..."
                     className="w-full rounded-lg border px-3 py-2 focus:outline-none
-          focus:ring-2 focus:ring-green-500
-          focus:border-green-500"
+                        focus:ring-2 focus:ring-green-500
+                    focus:border-green-500"
                 />
             </div>
 
             {/* Challenges Faced */}
             <div>
-                <label className="block text-sm font-medium mb-1">
+                <label className="block text-sm font-medium mb-2">
                     Challenges Faced
                 </label>
 
@@ -549,6 +606,7 @@ export default function ProgressForm({
                     name="challeng"
                     value={form.challeng}
                     onChange={onChange}
+                    placeholder="Enter Challenges Faced ..."
                     className="w-full rounded-lg border px-3 py-2 focus:outline-none
           focus:ring-2 focus:ring-green-500
           focus:border-green-500"
@@ -557,7 +615,7 @@ export default function ProgressForm({
 
             {/* Lessons Learnt */}
             <div>
-                <label className="block text-sm font-medium mb-1">
+                <label className="block text-sm font-medium mb-2">
                     Lessons Learnt
                 </label>
 
@@ -566,6 +624,7 @@ export default function ProgressForm({
                     name="learn"
                     value={form.learn}
                     onChange={onChange}
+                    placeholder="Enter Lessons Learnt ..."
                     className="w-full rounded-lg border px-3 py-2 focus:outline-none
           focus:ring-2 focus:ring-green-500
           focus:border-green-500"
@@ -574,7 +633,7 @@ export default function ProgressForm({
 
             {/* Solution & Innovation */}
             <div>
-                <label className="block text-sm font-medium mb-1">
+                <label className="block text-sm font-medium mb-2">
                     Solution & Innovation
                 </label>
 
@@ -583,6 +642,7 @@ export default function ProgressForm({
                     name="solution"
                     value={form.solution}
                     onChange={onChange}
+                    placeholder="Enter Solution & Innovation ..."
                     className="w-full rounded-lg border px-3 py-2 focus:outline-none
           focus:ring-2 focus:ring-green-500
           focus:border-green-500"
@@ -661,7 +721,7 @@ export default function ProgressForm({
                                 return isImage ? (
                                     <div key={i} className="grid grid-cols-3 gap-4">
                                         <img
-                                            
+
                                             src={url}
                                             alt="uploaded"
                                             className="
@@ -691,6 +751,23 @@ export default function ProgressForm({
                         </div>
                     </div>
                 )}
+            </div>
+
+            <div>
+                <label className="block text-sm font-medium mb-2">
+                    Media URL
+                </label>
+
+                <input
+                    name="mediaUrl"
+                    value={form.mediaUrl}
+                    onChange={handleMediaUrlChange}
+                    placeholder="Enter url..."
+                    className="w-full rounded-lg border px-3 py-2.5 focus:outline-none
+          focus:ring-2 focus:ring-green-500
+          focus:border-green-500 mb-2
+        "
+                />
             </div>
 
 

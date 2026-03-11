@@ -14,7 +14,7 @@ import PlanningTable from "../components/planning/PlanningTable";
 const emptyForm = {
   program_id: "",
   project_id: "",
-  activityCode: "",
+  donorName: "",
   budgetCode: "",
   projectGoal: "",
   start: "",
@@ -30,11 +30,11 @@ const emptyForm = {
 
 export default function Planning() {
   const COMPONENTS = [
-    { value: "COMPONENT1", label: "Capacity Building (Training, exposure visit, awareness raising)" },
-    { value: "COMPONENT2", label: "Coordination & Coalition (Networking, CSO consultation)" },
-    { value: "COMPONENT3", label: "Research & Documentation (Case studies, data analysis)" },
-    { value: "COMPONENT4", label: "Dialogue & Engagement (Forum, government, media)" },
-    { value: "COMPONENT5", label: "Other Activities (Press conference, campaign)" },
+    { value: "COMPONENT1", label: "COMPONENT1: Capacity Building (Training, exposure visit, awareness raising)" },
+    { value: "COMPONENT2", label: "COMPONENT2: Coordination & Coalition (Networking, CSO consultation)" },
+    { value: "COMPONENT3", label: "COMPONENT3: Research & Documentation (Case studies, data analysis)" },
+    { value: "COMPONENT4", label: "COMPONENT4: Dialogue & Engagement (Forum, government, media)" },
+    { value: "COMPONENT5", label: "COMPONENT5: Other Activities (Press conference, campaign)" },
   ];
 
   /* ============================
@@ -95,7 +95,7 @@ export default function Planning() {
     const payload = {
       program_id: form.program_id,
       project_id: form.project_id,
-      activityCode: form.activityCode,
+      donorName: form.donorName,
       budgetCode: form.budgetCode,
       projectGoal: form.projectGoal,
       start: form.start,
@@ -140,7 +140,7 @@ export default function Planning() {
     setForm({
       program_id: activity.program_id,
       project_id: activity.project_id,
-      activityCode: activity.activity_code || "",
+      donorName: activity.donor_name || "",
       budgetCode: activity.budget_code || "",
       projectGoal: activity.project_goal || "",
       start: activity.start_date || "",

@@ -4,10 +4,16 @@ namespace App\Exports;
 
 use Maatwebsite\Excel\Concerns\FromArray;
 use Maatwebsite\Excel\Concerns\WithHeadings;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 
-class CustomReportExport implements FromArray, WithHeadings
+class CustomReportExport implements FromArray, WithHeadings, ShouldAutoSize
 {
-    public function __construct(private array $data) {}
+    private array $data;
+
+    public function __construct(array $data)
+    {
+        $this->data = $data;
+    }
 
     public function headings(): array
     {
@@ -18,10 +24,12 @@ class CustomReportExport implements FromArray, WithHeadings
     public function array(): array
     {
         $rows = $this->data['rows'] ?? [];
-        $headings = $this->headings();
+        if (empty($rows)) return [];
 
-        return array_map(function ($r) use ($headings) {
-            return array_map(fn($h) => $r[$h] ?? '', $headings);
+        // convert associative rows -> indexed rows matching headings
+        $headers = array_keys($rows[0]);
+        return array_map(function ($r) use ($headers) {
+            return array_map(fn($h) => $r[$h] ?? '', $headers);
         }, $rows);
     }
 }

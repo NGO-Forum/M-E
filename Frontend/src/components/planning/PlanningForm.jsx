@@ -25,6 +25,9 @@ export default function PlanningForm({
     onClose,
 }) {
 
+    const user = JSON.parse(localStorage.getItem("user"));
+    const isAdmin = user?.role === "admin";
+
     return (
         <div className="fixed inset-0 bg-black/40 flex justify-center items-center">
 
@@ -51,8 +54,11 @@ export default function PlanningForm({
                             value={form.program_id}
                             onChange={onChange}
                             required
+                            disabled={!isAdmin}
                         >
-                            <option value="">Select Program</option>
+                            {isAdmin && (
+                                <option value="">Select Program</option>
+                            )}
                             {programs.map(p => (
                                 <option key={p.id} value={p.id}>
                                     {p.name}
@@ -76,14 +82,14 @@ export default function PlanningForm({
                         </Select>
 
                         <Input
-                            label="Activity Code (from Proposal)"
-                            name="activityCode"
-                            value={form.activityCode || ""}
+                            label="Donor Name"
+                            name="donorName"
+                            value={form.donorName || ""}
                             onChange={onChange}
                         />
 
                         <Input
-                            label="Budget Code in AOB"
+                            label="NGOF Budget Code in Annual Operational Budget"
                             name="budgetCode"
                             value={form.budgetCode || ""}
                             onChange={onChange}
@@ -107,14 +113,14 @@ export default function PlanningForm({
 
                             <Input
                                 label="Donor Code"
-                                type="number"
+                                type="text"
                                 value={d.code}
                                 onChange={(e) => updateDonor(i, "code", e.target.value)}
                                 required
                             />
 
                             <Input
-                                label="Donor Support Amount ($)"
+                                label="Activity Budget ($)"
                                 type="number"
                                 value={d.amount}
                                 onChange={(e) => updateDonor(i, "amount", e.target.value)}
@@ -309,7 +315,7 @@ function Input({ label, name, value, onChange, type = "text", required }) {
     );
 }
 
-function Select({ label, name, value, onChange, required, children }) {
+function Select({ label, name, value, onChange, required, children, disabled = false }) {
     return (
         <div>
             <label className="block text-sm font-medium mb-1 text-gray-700">
@@ -320,6 +326,7 @@ function Select({ label, name, value, onChange, required, children }) {
                 name={name}
                 value={value}
                 onChange={onChange}
+                disabled={disabled}
                 className="
           w-full rounded-lg border
           px-3 py-2 bg-white

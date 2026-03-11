@@ -41,9 +41,9 @@ export default function ProgressView({ report, onClose }) {
                     </Section>
 
                     {/* ACTIVITY / EVENT */}
-                    <Section title="Activity / Event">
+                    <Section title="Donor Name / Event">
                         <Grid>
-                            <ViewField label="Activity Code" value={report.activity?.activity_code ?? "-"} />
+                            <ViewField label="Donor Name" value={report.activity?.donor_name ?? "-"} />
                             <ViewField label="Event Name" value={report.event_name ?? "N/A"} />
                             <ViewField label="Organizer" value={report.organizer ?? "N/A"} />
                         </Grid>
@@ -93,7 +93,8 @@ export default function ProgressView({ report, onClose }) {
                             {files.map((f, i) => {
                                 const ext = f.file_path.split(".").pop().toLowerCase();
                                 const isImage = ["jpg", "jpeg", "png", "webp"].includes(ext);
-                                const url = `http://127.0.0.1:8000/storage/${f.file_path}`;
+                                const BASE = import.meta.env.VITE_API_BASE_URL; // ✅ don’t hardcode 127.0.0.1
+                                const url = `${BASE}/storage/${f.file_path}`;
 
                                 return isImage ? (
                                     <div className="grid grid-cols-3 gap-4">

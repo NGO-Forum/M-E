@@ -62,6 +62,7 @@ class ProjectController extends Controller
             'objectives' => 'nullable|array',
             'objectives.*.outcome' => 'nullable|string',
 
+            'projectFile' => 'nullable',
             'projectFile.*' => 'nullable|file|max:51200'
         ]);
 
@@ -119,11 +120,12 @@ class ProjectController extends Controller
 
             // Files
             if ($request->hasFile('projectFile')) {
-                foreach ($request->file('projectFile') as $file) {
+                $files = $request->file('projectFile');
+                if (!is_array($files)) $files = [$files];
+
+                foreach ($files as $file) {
                     $path = $file->store('projects', 'public');
-                    $project->files()->create([
-                        'file_path' => $path
-                    ]);
+                    $project->files()->create(['file_path' => $path]);
                 }
             }
 
@@ -168,6 +170,22 @@ class ProjectController extends Controller
             'program' => json_decode($request->program, true) ?? [],
             'impactIndicators' => json_decode($request->impactIndicators, true) ?? [],
             'objectives' => json_decode($request->objectives, true) ?? []
+        ]);
+
+        // ✅ Validate update too
+        $request->validate([
+            'projectCode' => 'required|string|max:255|unique:projects,project_code,' . $project->id,
+            'projectName' => 'required|string|max:255',
+            'projectGoal' => 'required|string',
+            'projectStart' => 'required|date',
+            'projectEnd' => 'required|date',
+
+            'hasExtension' => 'nullable|boolean',
+            'extensionStart' => 'nullable|date',
+            'extensionEnd' => 'nullable|date',
+
+            'projectFile' => 'nullable',
+            'projectFile.*' => 'nullable|file|mimes:pdf,doc,docx|max:51200',
         ]);
 
         DB::beginTransaction();
@@ -220,6 +238,17 @@ class ProjectController extends Controller
                         'target_year'   => $ind['targetYear'] ?? null,
                         'target_value'  => $ind['targetValue'] ?? null,
                     ]);
+                }
+            }
+
+            // ✅ Add new files (does NOT delete old files)
+            if ($request->hasFile('projectFile')) {
+                $files = $request->file('projectFile');
+                if (!is_array($files)) $files = [$files];
+
+                foreach ($files as $file) {
+                    $path = $file->store('projects', 'public');
+                    $project->files()->create(['file_path' => $path]);
                 }
             }
 
@@ -278,5 +307,42 @@ class ProjectController extends Controller
             'impact' => $impact,
             'outcome' => $outcome,
         ]);
+    }
+
+
+    public function years()
+    {
+        $rows = DB::table('projects')
+            ->select('project_start', 'project_end', 'has_extension', 'extension_start', 'extension_end')
+            ->whereNotNull('project_start')
+            ->whereNotNull('project_end')
+            ->get();
+
+        $years = [];
+
+        foreach ($rows as $p) {
+            // main period
+            $startY = (int) date('Y', strtotime($p->project_start));
+            $endY   = (int) date('Y', strtotime($p->project_end));
+
+            for ($y = $startY; $y <= $endY; $y++) $years[$y] = true;
+
+            // extension period (optional)
+            if (
+                (int)($p->has_extension ?? 0) === 1 &&
+                !empty($p->extension_start) &&
+                !empty($p->extension_end)
+            ) {
+                $extStartY = (int) date('Y', strtotime($p->extension_start));
+                $extEndY   = (int) date('Y', strtotime($p->extension_end));
+
+                for ($y = $extStartY; $y <= $extEndY; $y++) $years[$y] = true;
+            }
+        }
+
+        $list = array_keys($years);
+        rsort($list); // DESC
+
+        return response()->json($list);
     }
 }

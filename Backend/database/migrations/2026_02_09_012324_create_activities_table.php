@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreignId('project_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
 
-            $table->string('activity_code')->nullable();
+            $table->string('donor_name')->nullable();
             $table->string('budget_code')->nullable();
             $table->text('project_goal');
 

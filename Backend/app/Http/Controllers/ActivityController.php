@@ -24,7 +24,7 @@ class ActivityController extends Controller
                 'user_id'        => Auth::id(),
                 'program_id' => $request->program_id,
                 'project_id' => $request->project_id,
-                'activity_code' => $request->activityCode,
+                'donor_name' => $request->donorName,
                 'budget_code' => $request->budgetCode,
                 'project_goal' => $request->projectGoal,
                 'start_date' => $request->start,
@@ -120,7 +120,7 @@ class ActivityController extends Controller
 
                 return [
                     'id' => $activity->id,
-                    'activity_code' => $activity->activity_code,
+                    'donor_name' => $activity->donor_name,
                     'program' => $activity->program,
                     'project' => $activity->project,
                     'yearly_targets' => $targets,
